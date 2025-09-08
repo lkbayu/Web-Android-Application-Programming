@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <!-- Kode -->
+
+    <div class="bg-secondary row p-4">
+        <div class="col-10">
+            <h1 class="fw-bold text-white">Permintaan</h1>
+        </div>
+        <div class="col-2 text-end">
+            <button type="button" class="h-100 w-100 btn btn-warning" id="tambahPermintaan" 
+                >Tambah</button>
+        </div>
+    </div>
+
+<div class="row d-flex justify-content-between mb-4">
+    <div class="col-6 mt-2">
+        <div class="btn-group">
+            <label for="">Show : </label>
+            <button type="button" class="btn btn" disabled>10</button>
+            <button type="button" class="btn btn dropdown-toggle dropdown-toggle-split"
+                data-bs-toggle="dropdown" aria-expanded="false">
+                <span class="visually-hidden">Toggle Dropdown</span>
+            </button>
+            <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="#">20</a></li>
+                <li><a class="dropdown-item" href="#">30</a></li>
+                <li><a class="dropdown-item" href="#">40</a></li>
+                <li>
+                    <hr class="dropdown-divider">
+                </li>
+            </ul>
+        </div>
+
+    </div>
+    <div class="col-6">
+        <div class="input-group mt-2">
+            Search : 
+            <input type="text" class="form-control" placeholder="Search" aria-label="Username"
+                aria-describedby="basic-addon1">
+        </div>
+    </div>
+
+</div>
+
+    <!-- Table -->
+    <div id="tabelBarang mt-4">
+
+        <table id="myTable" class="table table-success table-striped-columns w-100">
+            <tr>
+                <th>Kode</th>
+                <th>Tanggal</th>
+                <th>Konsumen</th>
+                <th>Karyawan</th>
+                <th>Item</th>
+                <th>Total</th>
+                <th>Action</th>
+            </tr>
+            <tbody id="tbody">
+                <tr>
+                    <td class="kode">P005</td>
+                    <td class="kode">1-1-2023</td>
+                    <td>ALI</td>
+                    <td>ANI</td>
+                    <td class="jumlah">3</td>
+                    <td class="harga">200000</td>
+                    <td> <button type="button" class="btn btn-warning mt-4 mb-4" data-bs-toggle="modal"
+                            data-bs-target="#modalText">
+                            V
+                        </button>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="kode">P007</td>
+                    <td class="kode">2-1-2023</td>
+                    <td>BUDI</td>
+                    <td class="jumlah">ANI</td>
+                    <td>4</td>
+                    <td class="harga">300000</td>
+                    <td> <button type="button" class="btn btn-warning mt-4 mb-4" data-bs-toggle="modal"
+                            data-bs-target="#modalText">
+                            V
+                        </button>
+                        
+                    </td>
+                </tr>
+                <tr>
+                    <td class="kode">P009</td>
+                    <td class="kode">3-1-2023</td>
+                    <td>CINDI</td>
+                    <td class="jumlah">JAKA</td>
+                    <td>5</td>
+                    <td class="harga">500000</td>
+                    <td> <button type="button" class="btn btn-warning mt-4 mb-4" data-bs-toggle="modal" data-bs-target="#modalText">
+                            V
+                        </button>
+                     
+                    </td>
+                </tr>
+
+                <tr>
+                    <td colspan="4"><h2>Total</h2></td>
+                    <td >12</td>
+                    <td colspan="2"><span id="">1000000</span></td>
+                </tr>
+
+            </tbody>
+        </table>
+        <!-- <h1>Total : <span id="total"></span></h1> -->
+
+        <!-- Modal -->
+    <!-- Modal -->
+    <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h1 class="modal-title fs-5" id="exampleModalLabel"><span id="modalTitle">Tambah Penjualan</span>
+                    </h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body w-100">
+
+                    <div class="row">
+
+                        <div class="col-6 row">
+                            <div class="col-6">
+                                Kode :
+                            </div>
+                            <div class="col-6">
+                                P005
+                            </div>
+                                
+                        </div>
+
+                        <div class="col-6 row">
+                            <div class="col-6">
+                                Tanggal :
+                            </div>
+                            <div class="col-6">
+                                1-1-2023
+                            </div>
+                           
+                        </div>
+
+                        <div class="col-6 row">
+                            <div class="col-6">
+                                Karyawan :
+                            </div>
+                            <div class="col-6">
+                                Ani
+                            </div>
+                        </div>
+
+                        <div class="col-6 row">
+                            <div class="col-6">
+                                Konsumen :
+                            </div>
+                            <div class="col-6">
+                                Ali
+                            </div>
+                        </div>
+    
+                        
+                        
+                        <div class="col-12 row">
+                            <div class="col-6">
+                                Telp :
+                            </div>
+                            <div class="col-6">
+                                081233333
+                            </div>
+                        </div>
+                        <div class="col-12 row">
+                            <div class="col-6">
+                                Keterangan :
+                            </div>
+                            <div class="col-6">
+                                Kirim dengan gojek
+                            </div>
+                            
+                        </div>
+                    </div>
+    
+                    <!-- Kode -->
+                    
+    
+                    <!-- Table -->
+                    <div id="tabelBarang">
+                        <table id="myTable" class="table table-light table-striped w-100">
+                            <tr>
+                                <th>Kode</th>
+                                <th>Nama</th>
+                                <th>Satuan</th>
+                                <th>Harga</th>
+                                <th>Jumlah</th>
+                                <th>Total</th>
+                                <th>Action</th>
+                            </tr>
+                            <tbody id="tbody">
+                            </tbody>
+                        </table>
+                        <h1>Total : <span id="total"></span></h1>
+                    </div>
+    
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="button" id="save" class="btn btn-warning">Save changes</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+        <!-- Modal Text -->
+        <!-- Modal -->
+        <div class="modal fade" id="modalText" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h1 class="modal-title fs-5" id="exampleModalLabel"><span id="modalTitle">View</span>
+                        </h1>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body w-100">
+                    <div class="row">
+                    
+                    <div class="row">
+                    
+                        <div class="col-6 row">
+                            <div class="col-6">
+                                Kode :
+                            </div>
+                            <div class="col-6">
+                                P005
+                            </div>
+                    
+                        </div>
+                    
+                        <div class="col-6 row">
+                            <div class="col-6">
+                                Tanggal :
+                            </div>
+                            <div class="col-6">
+                                1-1-2023
+                            </div>
+                    
+                        </div>
+                    
+                        <div class="col-6 row">
+                            <div class="col-6">
+                                Karyawan :
+                            </div>
+                            <div class="col-6">
+                                Ani
+                            </div>
+                        </div>
+                    
+                        <div class="col-6 row">
+                            <div class="col-7">
+                                Konsumen :
+                            </div>
+                            <div class="col-5">
+                                Ali
+                            </div>
+                        </div>
+                    
+                    
+                    
+                        <div class="col-12 row">
+                            <div class="col-4">
+                                Telp :
+                            </div>
+                            <div class="col-8">
+                                081233333
+                            </div>
+                        </div>
+                        <div class="col-12 row">
+                            <div class="col-4">
+                                Keterangan :
+                            </div>
+                            <div class="col-8">
+                                Kirim dengan gojek
+                            </div>
+                    
+                        </div>
+                    </div>
+                    
+                    <!-- Kode -->
+                    
+                    
+                    <!-- Table -->
+                    <div id="tabelBarang">
+                        <table id="myTable" class="table table-light table-striped w-100">
+                            <tr>
+                                <th>Kode</th>
+                                <th>Nama</th>
+                                <th>Satuan</th>
+                                <th>Harga</th>
+                                <th>Jumlah</th>
+                                <th>Total</th>
+                            </tr>
+                            <tbody id="tbody">
+                                <tr>
+                                    <td>A01</td>
+                                    <td>RAM</td>
+                                    <td>PCS</td>
+                                    <td>1000</td>
+                                    <td>100</td>
+                                    <td>100000</td>
+                                </tr>
+                                <tr>
+                                    <td>B01</td>
+                                    <td>RAM</td>
+                                    <td>PCS</td>
+                                    <td>2000</td>
+                                    <td>50</td>
+                                    <td>100000</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    
+                        <table class="table table-light table-striped w-100">
+                            <tbody>
+                                <tr>
+                                    <th colspan="4">Total</th>
+                                    <th></th>
+                                    <th></th>
+                                    <th></th>
+                                    <th></th>
+                                    <th><span id=""></span></th>
+                                    <th></th>
+                                    <th></th>
+                                    <th><span id="">200000</span></th>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <!-- <h1>Total : <span id="total"></span></h1> -->
+                    </div>
+                    
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    </div>
+                    </div>
+                    </div>
+                </div>  
+            </div>
+        </div>
+    </div>
+
+
+    </div>
+
+    <script>
+        $(document).ready(function () {
+
+            
+            $('#tambahPermintaan').click(function () {
+                console.log('Clicked Button Barang');
+                $('#content').load("master/tambahPermintaan.html");
+            });
+            
+
+
+            var total = 0;
+            //ambil tanngal//
+            var date = new Date();
+            var year = date.getFullYear();
+            var month = date.getMonth() + 1;
+            var day = date.getDate();
+            var hour = date.getHours();
+            var minute = date.getMinutes();
+            var second = date.getSeconds();
+            //var kode dan tanggal//
+            $('#kode').val(year + "" + month + "" + day + "" + hour + "" + minute + "" + second);
+            $('#tanggal').val(day + "-" + month + "-" + year);
+            console.log(day);
+            //if else supp untuk munculkan telp dan alamat//
+
+            //if else karyawan untuk munculkan jabatan//
+            // $("#yy").change(function () {
+            //     console.log("Hello!");
+            // });
+            $('#tbody tr').each(function () {
+                var currentRow = $(this);
+                total = total + Number(currentRow.find("td:eq(5)").text());
+            });
+            $("#total").text(total);
+
+            //logika tombol simpan untuk masukkan ke table//
+            $("#save").click(function () {
+                total = 0;
+                var panjang = $('tbody tr').length;
+                var kode = $('#kode').val();
+                var yy = $('#yy').val();
+                // console.log($('#supplier').val());
+                var xx = $('#xx').val();
+                // console.log($('#karyawan').val());
+                var jumlah = $('#jumlah').val();
+                var harga = $('#harga').val();
+                var totalhrg = harga * jumlah;
+                $('#tbody').append("<tr> <td> " + kode + " </td> <td> " + yy + " </td> <td > " +
+                    xx + " </td> <td > " + jumlah + "</td> <td> " + harga +
+                    " </td> <td><button class='btn btn-warning'>V</button> <button id = \"id" +
+                    panjang +
+                    "\" class=\"remove btn btn-warning\">X</td ></tr>")
+                console.log(panjang);
+                $('#tbody tr').each(function () {
+                    var currentRow = $(this);
+                    total = total + Number(currentRow.find("td:eq(4)").text());
+                });
+                $("#total").text(total);
+                $.fn.clearform();
+            });
+            //menghilangkan value//
+            $.fn.clearform = function () {
+                $('#kodeb').val("");
+                $('#nama').val("")
+                $('#satuan').val("");
+                $('#harga').val("");
+                $('#jumlah').val("");
+                console.log("a");
+            };
+            //logika tombol untuk hapus baris//
+            $("tbody").on('click', '.remove', function () {
+                if (confirm('Deletes row?')) {
+                    total = 0;
+                    var id = $(this).attr('id');
+                    console.log(id);
+                    $(this).closest('tr').remove();
+                    $('#tbody tr').each(function () {
+                        var currentRow = $(this);
+                        total = total + Number(currentRow.find("td:eq(4)").text());
+                    });
+                    $("#total").text(total);
+                } else {
+
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>

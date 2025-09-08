@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html>
+    <style>
+        table{
+            border-collapse: collapse;
+            width:100%;  
+        }
+        th, td {
+            padding: 8px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        tr:hover {background-color: rgb(28, 126, 165);}
+        th {
+            background-color: #8f87de;
+            color: white;
+        }
+        .header {
+            font-family: Verdana, Geneva, Tahoma, sans-serif;
+                background-color: #0eaf87;
+                padding: 20px;
+                text-align: center;
+                color: wheat;
+            }
+            .topnav {
+                overflow: hidden;
+                background-color: #0c57e3;
+            }
+            .topnav a {
+                float: left;
+                display: block;
+                color: #f2f2f2;
+                text-align: center;
+                padding: 14px 16px;
+                text-decoration: none;
+            }
+            .topnav a:hover {
+                background-color: #e90d0d;
+                color: rgb(233, 231, 236);
+            }
+        .footer {
+                background-color: #0eaf87;
+                padding: 10px;
+                text-align: center;
+                color: whitesmoke;
+            }
+
+            .btnBack{
+                padding: 5px 8px;
+                background-color: #80ff0088;
+                border: none;
+            }
+            .btnBack:hover{
+                background-color: rgba(128, 255, 0, 0.863);
+            }
+
+            .btnTambah{
+                padding: 5px 8px;
+                background-color: #14a17788;
+                border: none;
+            }
+            .btnTambah:hover{
+                background-color: #14a177ec;
+            }
+            .btnUpdate{
+                padding: 5px 8px;
+                background-color: goldenrod;
+                border: none;
+            }
+            .btnUpdate:hover{
+                background-color: gold;
+            }
+            .btnBatal{
+                padding: 5px 8px;
+                background-color: red;
+                border: none;
+            }
+            .btnBatal:hover{
+                background-color: #e64141;
+            }
+    </style>
+<body>
+    <div class="header">
+        <h1>Bayu CAVS Store</h1>
+      </div>
+      <div class="topnav">
+        <a href="masterBarang.html">Barang</a>
+        <a href="masterSupplier.html">Supplier</a>
+        <a href="masterKaryawan.html">Karyawan</a>
+        <a href="masterPenjualan.html">Penjualan</a>
+        <a href="masterPembelian.html">Pembelian</a>
+      </div>
+<table border="1" bordercolor="red" width="100%" height="100">
+    <a href="tgs2.html"><button class="btnBack">Back</button></a>
+    <a href="insertBarang.html"><button class="btnTambah">+</button></a>
+    <caption>Master Barang</caption>
+    <tr bgcolor="#345273">
+        <th>Kode</th>
+        <th>Gol</th>
+        <th style="width:50%">Nama</th>
+        <th>Satuan</th>
+        <th>Harga</th>
+        <th>Action</th>
+    </tr>
+    <tr>
+        <td>M001</td>
+        <td>Komputer</td>
+        <td>CPU</td>
+        <td>pcs</td>
+        <td align="right">2000</td>
+        <td align="right"><a href="updateBarang.html"><button class="btnUpdate">U</button></a><button class="btnBatal">X</button></td>
+    </tr>
+    <tr>
+        <td>M002</td>
+        <td>Komputer</td>
+        <td>VGA</td>
+        <td>pcs</td>
+        <td align="right">2000</td>
+        <td align="right"><a href="updateBarang.html"><button class="btnUpdate">U</button></a><button class="btnBatal">X</button></td>
+    </tr>
+    <tr>
+        <td>M003</td>
+        <td>Komputer</td>
+        <td>RAM</td>
+        <td>pcs</td>
+        <td align="right">1000</td>
+        <td align="right"><a href="updateBarang.html"><button class="btnUpdate">U</button></a><button class="btnBatal">X</button></td>
+    </tr>
+    <tr>
+        <td>M004</td>
+        <td>HP</td>
+        <td>Samsung</td>
+        <td>pcs</td>
+        <td align="right">4000</td>
+        <td align="right"><a href="updateBarang.html"><button class="btnUpdate">U</button></a><button class="btnBatal">X</button></td>
+    </tr>
+    <tr>
+        <td>M005</td>
+        <td>HP</td>
+        <td>Lenovo</td>
+        <td>pcs</td>
+        <td align="right">7000</td>
+        <td align="right"><a href="updateBarang.html"><button class="btnUpdate">U</button></a><button class="btnBatal">X</button></td>
+    </tr>
+</table>
+    <div class="footer">
+        <p>IG: BayuCavs_Store</p>
+    </div>
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+    <style>
+                input[type=text] {
+            width: 100%;
+            padding: 12px 20px;
+            margin: 8px 0;
+            box-sizing: border-box;
+            border: none;
+            border-bottom: 2px solid red;
+            background-color: #d3d7d6;
+            color: white;
+            outline: none; 
+        }
+
+        input[type=text]:focus {
+            background-color: lightblue;
+        }
+        textarea {
+            width: 100%;
+            height: 150px;
+            padding: 12px 20px;
+            box-sizing: border-box;
+            border: 2px solid #ccc;
+            border-radius: 4px;
+            background-color: #f8f8f8;
+            resize: none;
+        }
+        select {
+            width: 100%;
+            padding: 16px 20px;
+            border: none;
+            border-bottom: 2px solid red;
+            background-color: #d3d7d6;
+        }
+        input[type=button], input[type=submit], input[type=reset] {
+            background-color: #aa0404;
+            border: none;
+            color: white;
+            padding: 16px 32px;
+            text-decoration: none;
+            margin: 4px 2px;
+            cursor: pointer;
+        }
+        .header {
+            font-family: Verdana, Geneva, Tahoma, sans-serif;
+                background-color: #0eaf87;
+                padding: 20px;
+                text-align: center;
+                color: wheat;
+            }
+        .footer {
+                background-color: #0eaf87;
+                padding: 10px;
+                text-align: center;
+                color: whitesmoke;
+            }
+        .title{
+            color: rgba(218, 165, 32, 0.76);
+            text-align: center;
+        }
+        .header {
+            font-family: Verdana, Geneva, Tahoma, sans-serif;
+                background-color: #0eaf87;
+                padding: 20px;
+                text-align: center;
+                color: wheat;
+            }
+        .footer {
+                background-color: #0eaf87;
+                padding: 10px;
+                text-align: center;
+                color: whitesmoke;
+            }    
+    </style>
+<body>
+    <div class="header">
+        <h1>Bayu CAVS Store</h1>
+      </div>
+    <h1 class="title">Master Supplier</h1>
+    <form action="masterSupplier.html" target="_blank" method="post" autocomplete="on">
+        <label for="kode">Kode:</label><br>
+        <input type="text" id="kode" name="kode" placeholder="1234"><br>
+        <label for="nama">Nama:</label><br>
+        <input type="text" id="nama" name="nama" placeholder="Adi"><br>
+        <label for="perusahaan">Perusahaan:</label><br>
+        <input type="text" id="perusahaan" name="perusahaan" placeholder="PT Langit"><br>
+        <label for="telp sales">Telp Sales:</label><br>
+        <input type="text" id="telp sales" name="telp sales" placeholder="0812323231"><br>
+        <label for="telp kantor">Telp Kantor:</label><br>
+        <input type="text" id="telp kantor" name="telp kantor" placeholder="0812323231"><br>
+        <label for="email">Email:</label><br>
+        <input type="text" id="email" name="email" placeholder="adi@gmail.com"><br>
+        <label for="keterangan">Keterangan:</label><br>
+        <textarea name="keterangan" rows="10" cols="30">
+            1234
+        </textarea>
+        <br>
+        <input type="submit" name="save" id="save" value="Simpan">
+        <input type="submit" name="cancel" id="cancel" value="Batal">
+    </form>
+    <div class="footer">
+        <p>IG: BayuCavs_Store</p>
+      </div>
+</body>    
+</html>

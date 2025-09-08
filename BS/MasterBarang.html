@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <style>
+      th {
+        color: white;
+      }
+      label {
+        width: 100%;
+      }
+      input {
+        width: 100%;
+      }
+
+      select {
+        width: 100%;
+      }
+    </style>
+  </head>
+  <body>
+    <br />
+    <!-- Button to Open the Modal -->
+    <button
+      type="button"
+      class="btn btn-success"
+      data-bs-toggle="modal"
+      data-bs-target="#modaltambah"
+    >
+      +
+    </button>
+    <!-- The Modal -->
+    <div class="modal" id="modaltambah">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <!-- Modal Header -->
+          <div class="modal-header">
+            <h4 class="modal-title">Modal Heading</h4>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+            ></button>
+          </div>
+          <!-- Modal body -->
+          <div class="modal-body">
+            <form
+              action="MasterBarang(Tabel).html"
+              target="_blank"
+              method="post"
+              autocomplete="on"
+            >
+              <label for="kode">Kode:</label><br />
+              <input type="text" id="kode" name="kode" /><br />
+              <label for="nama">Nama:</label><br />
+              <input type="text" id="nama" name="nama" /><br />
+              <label for="golongan">Golongan:</label><br />
+              <select id="golongan" name="golongan">
+                <option value="Komputer">Komputer</option>
+                <option value="hp">HP</option>
+                <option value="aksesories">Aksesories</option>
+                <option value="lain">Lain</option></select
+              ><br />
+              <label for="satuan">Satuan:</label><br />
+              <input type="text" id="satuan" name="satuan" /><br />
+              <label for="harga">Harga:</label><br />
+              <input type="text" id="harga" name="harga" /><br /><br />
+            </form>
+          </div>
+          <!-- Modal footer -->
+          <div class="modal-footer">
+            <button
+              type="button"
+              class="btn btn-success"
+              data-bs-dismiss="modal"
+            >
+              Close
+            </button>
+            <button
+              type="button"
+              class="btn btn-success"
+              data-bs-dismiss="modal"
+            >
+              Save
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <table
+      border="1"
+      class="table table-hover table-bordered"
+      bordercolor="red"
+      width="100%"
+      height="100"
+    >
+      <br />
+
+      <br />
+      <h3 align="center">Master Barang</h3>
+      <br />
+      <tr bgcolor="#345273">
+        <th>Kode</th>
+        <th>Gol</th>
+        <th style="width: 40%">Nama</th>
+        <th>Satuan</th>
+        <th>Harga</th>
+        <th>action</th>
+      </tr>
+      <tr>
+        <td>M001</td>
+        <td>Komputer</td>
+        <td>CPU</td>
+        <td>pcs</td>
+        <td align="right">2000</td>
+        <td align="left">
+          <!-- Button to Open the Modal -->
+          <button
+            type="button"
+            class="btn btn-success"
+            data-bs-toggle="modal"
+            data-bs-target="#modalU1"
+          >
+            U
+          </button>
+          <!-- The Modal -->
+          <div class="modal" id="modalU1">
+            <div class="modal-dialog">
+              <div class="modal-content">
+                <!-- Modal Header -->
+                <div class="modal-header">
+                  <h4 class="modal-title">Update Barang</h4>
+                  <button
+                    type="button"
+                    class="btn-close"
+                    data-bs-dismiss="modal"
+                  ></button>
+                </div>
+                <!-- Modal body -->
+                <div class="modal-body">
+                  <form
+                    action="MasterBarang(Tabel).html"
+                    target="_blank"
+                    method="post"
+                    autocomplete="on"
+                  >
+                    <div class="u1">
+                      <label for="kode">Kode:</label><br />
+                      <input type="text" id="kode" name="kode" /><br /><br />
+                      <label for="nama">Nama:</label><br />
+                      <input type="text" id="nama" name="nama" /><br /><br />
+                      <label for="golongan">Golongan:</label><br />
+                      <select id="golongan" name="golongan">
+                        <option value="Komputer">Komputer</option>
+                        <option value="hp">HP</option>
+                        <option value="aksesories">Aksesories</option>
+                        <option value="lain">Lain</option></select
+                      ><br /><br />
+                      <label for="satuan">Satuan:</label><br />
+                      <input
+                        type="text"
+                        id="satuan"
+                        name="satuan"
+                      /><br /><br />
+                      <label for="harga">Harga:</label><br />
+                      <input type="text" id="harga" name="harga" /><br /><br />
+                    </div>
+                  </form>
+                </div>
+                <!-- Modal footer -->
+                <div class="modal-footer">
+                  <button
+                    type="button"
+                    class="btn btn-success"
+                    data-bs-dismiss="modal"
+                  >
+                    Close
+                  </button>
+                  <button
+                    type="button"
+                    class="btn btn-success"
+                    data-bs-dismiss="modal"
+                  >
+                    Update
+                  </button>
+                  <!-- Button to Open the Modal -->
+                  <button
+                    type="button"
+                    class="btn btn-success"
+                    data-bs-toggle="modal"
+                    data-bs-target="#modalhps"
+                  >
+                    Delete
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- modal hapus -->
+
+          <!-- The Modal -->
+          <div class="modal" id="modalhps">
+            <div class="modal-dialog">
+              <div class="modal-content">
+                <!-- Modal Header -->
+                <div class="modal-header">
+                  <h4 class="modal-title">Hapus Barang</h4>
+                  <button
+                    type="button"
+                    class="btn-close"
+                    data-bs-dismiss="modal"
+                  ></button>
+                </div>
+                <!-- Modal body -->
+                <div class="modal-body">
+                  Apakah anda yakin ingin menghapus barang?
+                </div>
+                <!-- Modal footer -->
+                <div class="modal-footer">
+                  <button
+                    type="button"
+                    class="btn btn-success"
+                    data-bs-dismiss="modal"
+                  >
+                    Ya
+                  </button>
+                  <button
+                    type="button"
+                    class="btn btn-secondary"
+                    data-bs-dismiss="modal"
+                  >
+                    Cancel
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </td>
+      </tr>
+      <tr>
+        <td>M002</td>
+        <td>Komputer</td>
+        <td>VGA</td>
+        <td>pcs</td>
+        <td align="right">2000</td>
+        <td align="left">
+          <!-- Button to Open the Modal -->
+          <button
+            type="button"
+            class="btn btn-success"
+            data-bs-toggle="modal"
+            data-bs-target="#modalU1"
+          >
+            U
+          </button>
+          <!-- The Modal -->
+          <div class="modal" id="modalU1">
+            <div class="modal-dialog">
+              <div class="modal-content">
+                <!-- Modal Header -->
+                <div class="modal-header">
+                  <h4 class="modal-title">Update Barang</h4>
+                  <button
+                    type="button"
+                    class="btn-close"
+                    data-bs-dismiss="modal"
+                  ></button>
+                </div>
+                <!-- Modal body -->
+                <div class="modal-body">
+                  <form
+                    action="MasterBarang(Tabel).html"
+                    target="_blank"
+                    method="post"
+                    autocomplete="on"
+                  >
+                    <div class="u1">
+                      <label for="kode">Kode:</label><br />
+                      <input type="text" id="kode" name="kode" /><br /><br />
+                      <label for="nama">Nama:</label><br />
+                      <input type="text" id="nama" name="nama" /><br /><br />
+                      <label for="golongan">Golongan:</label><br />
+                      <select id="golongan" name="golongan">
+                        <option value="Komputer">Komputer</option>
+                        <option value="hp">HP</option>
+                        <option value="aksesories">Aksesories</option>
+                        <option value="lain">Lain</option></select
+                      ><br /><br />
+                      <label for="satuan">Satuan:</label><br />
+                      <input
+                        type="text"
+                        id="satuan"
+                        name="satuan"
+                      /><br /><br />
+                      <label for="harga">Harga:</label><br />
+                      <input type="text" id="harga" name="harga" /><br /><br />
+                    </div>
+                  </form>
+                </div>
+                <!-- Modal footer -->
+                <div class="modal-footer">
+                  <button
+                    type="button"
+                    class="btn btn-success"
+                    data-bs-dismiss="modal"
+                  >
+                    Close
+                  </button>
+                  <button
+                    type="button"
+                    class="btn btn-success"
+                    data-bs-dismiss="modal"
+                  >
+                    Update
+                  </button>
+                  <!-- Button to Open the Modal -->
+                  <button
+                    type="button"
+                    class="btn btn-success"
+                    data-bs-toggle="modal"
+                    data-bs-target="#modalhps"
+                  >
+                    Delete
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- modal hapus -->
+
+          <!-- Modal Hapus -->
+          <div class="modal" id="modalhps">
+            <div class="modal-dialog">
+              <div class="modal-content">
+                <!-- Modal Header -->
+                <div class="modal-header">
+                  <h4 class="modal-title">Hapus Barang</h4>
+                  <button
+                    type="button"
+                    class="btn-close"
+                    data-bs-dismiss="modal"
+                  ></button>
+                </div>
+                <!-- Modal body -->
+                <div class="modal-body">
+                  Apakah anda yakin ingin menghapus barang?
+                </div>
+                <!-- Modal footer -->
+                <div class="modal-footer">
+                  <button
+                    type="button"
+                    class="btn btn-success"
+                    data-bs-dismiss="modal"
+                  >
+                    Ya
+                  </button>
+                  <button
+                    type="button"
+                    class="btn btn-secondary"
+                    data-bs-dismiss="modal"
+                  >
+                    Cancel
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </td>
+      </tr>
+      <tr>
+        <td>M003</td>
+        <td>Komputer</td>
+        <td>RAM</td>
+        <td>pcs</td>
+        <td align="right">1000</td>
+        <td align="left">
+          <!-- Button to Open the Modal -->
+          <button
+            type="button"
+            class="btn btn-success"
+            data-bs-toggle="modal"
+            data-bs-target="#modalU1"
+          >
+            U
+          </button>
+          <!-- The Modal -->
+          <div class="modal" id="modalU1">
+            <div class="modal-dialog">
+              <div class="modal-content">
+                <!-- Modal Header -->
+                <div class="modal-header">
+                  <h4 class="modal-title">Update Barang</h4>
+                  <button
+                    type="button"
+                    class="btn-close"
+                    data-bs-dismiss="modal"
+                  ></button>
+                </div>
+                <!-- Modal body -->
+                <div class="modal-body">
+                  <form
+                    action="MasterBarang(Tabel).html"
+                    target="_blank"
+                    method="post"
+                    autocomplete="on"
+                  >
+                    <div class="u1">
+                      <label for="kode">Kode:</label><br />
+                      <input type="text" id="kode" name="kode" /><br /><br />
+                      <label for="nama">Nama:</label><br />
+                      <input type="text" id="nama" name="nama" /><br /><br />
+                      <label for="golongan">Golongan:</label><br />
+                      <select id="golongan" name="golongan">
+                        <option value="Komputer">Komputer</option>
+                        <option value="hp">HP</option>
+                        <option value="aksesories">Aksesories</option>
+                        <option value="lain">Lain</option></select
+                      ><br /><br />
+                      <label for="satuan">Satuan:</label><br />
+                      <input
+                        type="text"
+                        id="satuan"
+                        name="satuan"
+                      /><br /><br />
+                      <label for="harga">Harga:</label><br />
+                      <input type="text" id="harga" name="harga" /><br /><br />
+                    </div>
+                  </form>
+                </div>
+                <!-- Modal footer -->
+                <div class="modal-footer">
+                  <button
+                    type="button"
+                    class="btn btn-success"
+                    data-bs-dismiss="modal"
+                  >
+                    Close
+                  </button>
+                  <button
+                    type="button"
+                    class="btn btn-success"
+                    data-bs-dismiss="modal"
+                  >
+                    Update
+                  </button>
+                  <!-- Button to Open the Modal -->
+                  <button
+                    type="button"
+                    class="btn btn-success"
+                    data-bs-toggle="modal"
+                    data-bs-target="#modalhps"
+                  >
+                    Delete
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- modal hapus -->
+
+          <!--Modal Hapus-->
+          <div class="modal" id="modalhps">
+            <div class="modal-dialog">
+              <div class="modal-content">
+                <!-- Modal Header -->
+                <div class="modal-header">
+                  <h4 class="modal-title">Hapus Barang</h4>
+                  <button
+                    type="button"
+                    class="btn-close"
+                    data-bs-dismiss="modal"
+                  ></button>
+                </div>
+                <!-- Modal body -->
+                <div class="modal-body">
+                  Apakah anda yakin ingin menghapus barang?
+                </div>
+                <!-- Modal footer -->
+                <div class="modal-footer">
+                  <button
+                    type="button"
+                    class="btn btn-success"
+                    data-bs-dismiss="modal"
+                  >
+                    Ya
+                  </button>
+                  <button
+                    type="button"
+                    class="btn btn-secondary"
+                    data-bs-dismiss="modal"
+                  >
+                    Cancel
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </td>
+      </tr>
+      <tr>
+        <td>M004</td>
+        <td>HP</td>
+        <td>SAMSUNG</td>
+        <td>pcs</td>
+        <td align="right">4000</td>
+        <td align="left">
+          <!-- Button to Open the Modal -->
+          <button
+            type="button"
+            class="btn btn-success"
+            data-bs-toggle="modal"
+            data-bs-target="#modalU1"
+          >
+            U
+          </button>
+          <!-- The Modal -->
+          <div class="modal" id="modalU1">
+            <div class="modal-dialog">
+              <div class="modal-content">
+                <!-- Modal Header -->
+                <div class="modal-header">
+                  <h4 class="modal-title">Update Barang</h4>
+                  <button
+                    type="button"
+                    class="btn-close"
+                    data-bs-dismiss="modal"
+                  ></button>
+                </div>
+                <!-- Modal body -->
+                <div class="modal-body">
+                  <form
+                    action="MasterBarang(Tabel).html"
+                    target="_blank"
+                    method="post"
+                    autocomplete="on"
+                  >
+                    <div class="u1">
+                      <label for="kode">Kode:</label><br />
+                      <input type="text" id="kode" name="kode" /><br /><br />
+                      <label for="nama">Nama:</label><br />
+                      <input type="text" id="nama" name="nama" /><br /><br />
+                      <label for="golongan">Golongan:</label><br />
+                      <select id="golongan" name="golongan">
+                        <option value="Komputer">Komputer</option>
+                        <option value="hp">HP</option>
+                        <option value="aksesories">Aksesories</option>
+                        <option value="lain">Lain</option></select
+                      ><br /><br />
+                      <label for="satuan">Satuan:</label><br />
+                      <input
+                        type="text"
+                        id="satuan"
+                        name="satuan"
+                      /><br /><br />
+                      <label for="harga">Harga:</label><br />
+                      <input type="text" id="harga" name="harga" /><br /><br />
+                    </div>
+                  </form>
+                </div>
+                <!-- Modal footer -->
+                <div class="modal-footer">
+                  <button
+                    type="button"
+                    class="btn btn-success"
+                    data-bs-dismiss="modal"
+                  >
+                    Close
+                  </button>
+                  <button
+                    type="button"
+                    class="btn btn-success"
+                    data-bs-dismiss="modal"
+                  >
+                    Update
+                  </button>
+                  <!-- Button to Open the Modal -->
+                  <button
+                    type="button"
+                    class="btn btn-success"
+                    data-bs-toggle="modal"
+                    data-bs-target="#modalhps"
+                  >
+                    Delete
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- modal hapus -->
+
+          <!-- Modal Hapus -->
+          <div class="modal" id="modalhps">
+            <div class="modal-dialog">
+              <div class="modal-content">
+                <!-- Modal Header -->
+                <div class="modal-header">
+                  <h4 class="modal-title">Hapus Barang</h4>
+                  <button
+                    type="button"
+                    class="btn-close"
+                    data-bs-dismiss="modal"
+                  ></button>
+                </div>
+                <!-- Modal body -->
+                <div class="modal-body">
+                  Apakah anda yakin ingin menghapus barang?
+                </div>
+                <!-- Modal footer -->
+                <div class="modal-footer">
+                  <button
+                    type="button"
+                    class="btn btn-success"
+                    data-bs-dismiss="modal"
+                  >
+                    Ya
+                  </button>
+                  <button
+                    type="button"
+                    class="btn btn-secondary"
+                    data-bs-dismiss="modal"
+                  >
+                    Cancel
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </td>
+      </tr>
+
+      <tr>
+        <td>M005</td>
+        <td>HP</td>
+        <td>LENOVO</td>
+        <td>pcs</td>
+        <td align="right">7000</td>
+        <td align="left">
+          <!-- Button to Open the Modal -->
+          <button
+            type="button"
+            class="btn btn-success"
+            data-bs-toggle="modal"
+            data-bs-target="#modalU1"
+          >
+            U
+          </button>
+          <!-- The Modal -->
+          <div class="modal" id="modalU1">
+            <div class="modal-dialog">
+              <div class="modal-content">
+                <!-- Modal Header -->
+                <div class="modal-header">
+                  <h4 class="modal-title">Update Barang</h4>
+                  <button
+                    type="button"
+                    class="btn-close"
+                    data-bs-dismiss="modal"
+                  ></button>
+                </div>
+                <!-- Modal body -->
+                <div class="modal-body">
+                  <form
+                    action="MasterBarang(Tabel).html"
+                    target="_blank"
+                    method="post"
+                    autocomplete="on"
+                  >
+                    <div class="u1">
+                      <label for="kode">Kode:</label><br />
+                      <input type="text" id="kode" name="kode" /><br /><br />
+                      <label for="nama">Nama:</label><br />
+                      <input type="text" id="nama" name="nama" /><br /><br />
+                      <label for="golongan">Golongan:</label><br />
+                      <select id="golongan" name="golongan">
+                        <option value="Komputer">Komputer</option>
+                        <option value="hp">HP</option>
+                        <option value="aksesories">Aksesories</option>
+                        <option value="lain">Lain</option></select
+                      ><br /><br />
+                      <label for="satuan">Satuan:</label><br />
+                      <input
+                        type="text"
+                        id="satuan"
+                        name="satuan"
+                      /><br /><br />
+                      <label for="harga">Harga:</label><br />
+                      <input type="text" id="harga" name="harga" /><br /><br />
+                    </div>
+                  </form>
+                </div>
+                <!-- Modal footer -->
+                <div class="modal-footer">
+                  <button
+                    type="button"
+                    class="btn btn-success"
+                    data-bs-dismiss="modal"
+                  >
+                    Close
+                  </button>
+                  <button
+                    type="button"
+                    class="btn btn-success"
+                    data-bs-dismiss="modal"
+                  >
+                    Update
+                  </button>
+                  <!-- Button to Open the Modal -->
+                  <button
+                    type="button"
+                    class="btn btn-success"
+                    data-bs-toggle="modal"
+                    data-bs-target="#modalhps"
+                  >
+                    Delete
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- modal hapus -->
+
+          <!-- Modal Hapus -->
+          <div class="modal" id="modalhps">
+            <div class="modal-dialog">
+              <div class="modal-content">
+                <!-- Modal Header -->
+                <div class="modal-header">
+                  <h4 class="modal-title">Hapus Barang</h4>
+                  <button
+                    type="button"
+                    class="btn-close"
+                    data-bs-dismiss="modal"
+                  ></button>
+                </div>
+                <!-- Modal body -->
+                <div class="modal-body">
+                  Apakah anda yakin ingin menghapus barang?
+                </div>
+                <!-- Modal footer -->
+                <div class="modal-footer">
+                  <button
+                    type="button"
+                    class="btn btn-success"
+                    data-bs-dismiss="modal"
+                  >
+                    Ya
+                  </button>
+                  <button
+                    type="button"
+                    class="btn btn-secondary"
+                    data-bs-dismiss="modal"
+                  >
+                    Cancel
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </td>
+      </tr>
+    </table>
+  </body>
+</html>

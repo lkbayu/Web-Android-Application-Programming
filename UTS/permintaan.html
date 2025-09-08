@@ -1,0 +1,446 @@
+<!-- Main Content -->
+<div id="content">
+
+    <!-- Topbar -->
+    <nav class="navbar navbar-expand navbar-light bg-white topbar mb-4 static-top shadow">
+
+        <!-- Sidebar Toggle (Topbar) -->
+        <form class="form-inline">
+            <button id="sidebarToggleTop" class="btn btn-link d-md-none rounded-circle mr-3">
+                <i class="fa fa-bars"></i>
+            </button>
+        </form>
+
+        <!-- Topbar Search -->
+        <form
+            class="d-none d-sm-inline-block form-inline mr-auto ml-md-3 my-2 my-md-0 mw-100 navbar-search">
+            <div class="input-group">
+                <input type="text" class="form-control bg-light border-0 small" placeholder="Search for..."
+                    aria-label="Search" aria-describedby="basic-addon2">
+                <div class="input-group-append">
+                    <button class="btn btn-success" type="button">
+                        <i class="fas fa-search fa-sm"></i>
+                    </button>
+                </div>
+            </div>
+        </form>
+
+    </nav>
+    <!-- End of Topbar -->
+
+    <!-- Begin Page Content -->
+    <div class="container-fluid">
+
+        <!-- Page Heading -->
+        <div class="row">
+            <div class="col-md-11">
+                <h1 class="h3 mb-2 text-gray-800">Permintaan</h1>
+            </div>
+            <div class="col-md-1">
+                <button type="button" class="btn btn-success" data-toggle="modal" data-target="#createPermintaan"> Tambah </button><br><br> 
+            </div>
+        </div>
+        
+        <!-- DataTales Example -->
+        <div class="card shadow mb-4">
+            <div class="card-header py-3">
+                <h6 class="m-0 font-weight-bold text-success">Barang</h6>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-bordered" id="dataTable" width="100%" cellspacing="0">
+                        <thead>
+                            <tr>
+                                <th>Kode</th>
+                                <th>Tanggal</th>
+                                <th>Konsumen</th>
+                                <th>Karyawan</th>
+                                <th>Item</th>
+                                <th>Total</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tfoot>
+                            <tr>
+                                <th>Total</th>
+                                <th></th>
+                                <th></th>
+                                <th></th>
+                                <th id="grandItem"></th>
+                                <th id="grandTotal"></th>
+                                <th id=""></th>
+                            </tr>
+                        </tfoot>
+                        <tbody>
+                            <tr>
+                                <td>P005</td>
+                                <td>1-1-2023</td>
+                                <td>Aldi</td>
+                                <td>Ani</td>
+                                <td>3</td>
+                                <td>200000</td>
+                                <td> <button class="btn btn-warning" id="view" data-toggle="modal" data-target="#detailView">V</button> </td>
+                            </tr>
+                
+                            <tr>
+                                <td>P007</td>
+                                <td>2-1-2023</td>
+                                <td>Budi</td>
+                                <td>Ani</td>
+                                <td>4</td>
+                                <td>300000</td>
+                                <td> <button class="btn btn-warning" id="view" data-toggle="modal" data-target="#detailView">V</button> </td>
+                            </tr>
+
+                            <tr>
+                                <td>P009</td>
+                                <td>3-1-2023</td>
+                                <td>Cindi</td>
+                                <td>Jaka</td>
+                                <td>5</td>
+                                <td>500000</td>
+                                <td> <button class="btn btn-warning" id="view" data-toggle="modal" data-target="#detailView">V</button> </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        
+    </div>
+    <!-- /.container-fluid -->
+
+</div>
+<!-- End of Main Content -->
+
+<!-- Buat hitung total grand item dan grand total -->
+<script>
+    var table = document.getElementById("dataTable");
+    var panjang = table.rows.length;
+    var item=0;
+    var total=0;
+
+    for(let i=1; i<panjang; i++) {
+        var x = table.rows[i].cells;
+        item = item + Number(x[4].innerHTML);
+        total = total + Number(x[5].innerHTML);
+    }
+    console.log(total);
+    $('#grandItem').text(item);
+    $('#grandTotal').text(total);
+</script>
+
+
+
+<!-- Tambah Data Modal -->
+<div class="modal fade" id="createPermintaan" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="exampleModalLabel">Tambah Permintaan</h5>
+          <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+
+        <!-- Modal body -->
+        <div class="modal-body">
+            <div class="row">
+                <div class="col-md-6">
+                    <label>Tgl</label>
+                    <input type="date" class="form-control" id="tgl" name="tgl"><br>
+                </div>
+                <div class="col-md-6">
+                    <label>Konsumen</label>
+                    <input type="text" class="form-control" id="konsumen" name="konsumen"><br>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6">
+                    <label for="karyawan"> Karyawan </label>
+                    <select class="form-control" id="karyawan" name="karyawan">
+                        <option>Pilih Karyawan</option>
+                        <option value="Agus">Agus</option>
+                        <option value="Oky">Oky</option>
+                        <option value="Sulis">Sulis</option>
+                    </select> <br>
+                </div>
+                <div class="col-md-6">
+                    <label>Telepon</label>
+                    <input type="number" class="form-control" id="telepon" name="telepon"><br>
+                </div>
+            </div>
+
+            <label>Alamat</label>
+            <input type="text" class="form-control" id="alamat" name="alamat"><br>
+
+            <label>Keterangan</label>
+            <input type="text" class="form-control" id="keterangan" name="keterangan"><br>
+
+            <hr><br>
+            <div class="row">
+                <div class="col-md-2">
+                    <label for="kodeBrg">Kode Barang</label>
+                    <select class="form-control" id="kodeBrg" name="kodeBrg" onchange="integrasiData()">
+                        <option>Pilih Kode Brg</option>
+                        <option value="A01">A01</option>
+                        <option value="A02">A02</option>
+                        <option value="B01">B01</option>
+                        <option value="B02">B02</option>
+                    </select> <br>
+                </div>
+
+                <div class="col-md-2">
+                    <label for="nama">Nama</label>
+                    <input class="form-control" type="text" id="nama" readonly> <br>
+                </div>
+
+                <div class="col-md-2">
+                    <label for="satuan">Satuan</label>
+                    <input class="form-control" type="text" id="satuan" readonly> <br>
+                </div>
+
+                <div class="col-md-2">
+                    <label for="harga">Harga</label>
+                    <input class="form-control" type="text" id="harga" readonly><br>
+                </div>
+
+                <div class="col-md-2">
+                    <label for="jumlah">Jumlah</label>
+                    <input class="form-control" type="text" id="jumlah"> <br>
+                </div>
+
+                <div class="col-md-2">
+                    <label>---------</label>
+                    <button class="btn btn-primary" type="button" id="buttonSave" onclick="save()">Add</button>
+                </div>
+            </div>
+
+            <br>
+                <table class="table table-hover" id="myTable_modal">
+                <theader>
+                    <tr>
+                        <th>Kode</th>
+                        <th>Nama</th>
+                        <th>Satuan</th>
+                        <th>Harga</th>
+                        <th>Jumlah</th>
+                        <th>Total</th>
+                        <th>Remove</th>
+                    </tr>
+                </theader>
+
+                <tbody>
+
+                </tbody>
+                </table>
+                <br><br>
+                <label>Grand Item : </label> <label id="GI">0</label><br>
+                <label>Grand Total : </label> <label id="GT">0</label>
+        </div>
+
+        <!-- Modal footer -->
+        <div class="modal-footer">
+            <button type="button" class="btn btn-primary" data-dismiss="modal">Save</button>
+            <button type="button" class="btn btn-danger" data-dismiss="modal">Close</button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <script>
+    //integrasi data
+    function integrasiData() {
+        if(document.getElementById("kodeBrg").value=="A01") {
+            document.getElementById("nama").value="Ram1";
+            document.getElementById("satuan").value="pcs";
+            document.getElementById("harga").value="1000";
+        }
+
+        else if(document.getElementById("kodeBrg").value=="A02") {
+            document.getElementById("nama").value="Ram2";
+            document.getElementById("satuan").value="pcs";
+            document.getElementById("harga").value="1500";
+        }
+
+        else if(document.getElementById("kodeBrg").value=="B01") {
+            document.getElementById("nama").value="Cpu1";
+            document.getElementById("satuan").value="pcs";
+            document.getElementById("harga").value="2000";
+        }
+
+        else if(document.getElementById("kodeBrg").value=="B02") {
+            document.getElementById("nama").value="Cpu2";
+            document.getElementById("satuan").value="pcs";
+            document.getElementById("harga").value="3000";
+        }
+
+        else {
+            document.getElementById("nama").value="";
+            document.getElementById("satuan").value="";
+            document.getElementById("harga").value="";
+        }
+    }
+
+    //Save
+    function save() 
+    {
+        var table = document.getElementById("myTable_modal");
+        var panjang = table.rows.length;
+        console.log(panjang);
+        var row = table.insertRow(panjang);
+        var cell1 = row.insertCell(0);
+        var cell2 = row.insertCell(1);
+        var cell3 = row.insertCell(2);
+        var cell4 = row.insertCell(3);
+        var cell5 = row.insertCell(4);
+        var cell6 = row.insertCell(5);
+        var cell7 = row.insertCell(6);
+        row.setAttribute("id", "id"+panjang);
+
+        cell1.innerHTML = document.getElementById("kodeBrg").value;
+        cell2.innerHTML = document.getElementById("nama").value;
+        cell3.innerHTML = document.getElementById("satuan").value;
+        cell4.innerHTML = document.getElementById("harga").value;
+        cell5.innerHTML = document.getElementById("jumlah").value;
+
+        let harga = cell4.innerHTML;
+        let jumlah = cell5.innerHTML;
+        let total = jumlah * harga;
+        console.log(total);
+        cell6.innerHTML = total;
+        cell7.innerHTML = "<button class=\"btn btn-danger\" onclick=\"deleteTable('id"+panjang+"')\">X</button>";
+        Grand_total();
+    }
+
+    function Grand_total() {
+        var table = document.getElementById("myTable_modal");
+        var panjang = table.rows.length;
+        var item = 0;
+        var total=0;
+
+        for(let i=1; i<panjang; i++) {
+            var x = table.rows[i].cells;
+            item = item + Number(x[4].innerHTML);
+            total = total + Number(x[5].innerHTML);
+        }
+        console.log('Gt : '+total);
+        document.getElementById("GT").innerHTML=total;
+        document.getElementById("GI").innerHTML=item;
+    }
+
+    function deleteTable(rowid) {
+        var row = document.getElementById(rowid);
+        row.remove();
+        Grand_total();
+    }
+  </script>
+  <!-- Akhir Tambah Data Modal -->
+
+
+  <!-- View Data Modal -->
+<div class="modal fade" id="detailView" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="exampleModalLabel">Detail Permintaan</h5>
+          <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+
+        <!-- Modal body -->
+        <div class="modal-body">
+            <div class="row">
+                <div class="col-md-6">
+                    <label>Kode : P005</label>
+                    <!-- <input type="text" class="form-control" id="tgl" name="tgl" value="01/12/2023"><br> -->
+                </div>
+                <div class="col-md-6">
+                    <label>Tanggal : 01/12/2023</label>
+                    <!-- <input type="text" class="form-control" id="konsumen" name="konsumen" value="Celia"><br> -->
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6">
+                    <label for="karyawan"> Karyawan : Ani</label>
+                    <!-- <input type="text" class="form-control" id="karyawan" name="karyawan" value="Agus"><br> -->
+                </div>
+                <div class="col-md-6">
+                    <label>Konsumen : Ali</label>
+                    <!-- <input type="number" class="form-control" id="telepon" name="telepon" value="08989732117"><br> -->
+                </div>
+            </div><br>
+
+            <label>Telp : 08989732117</label><br>
+            <label>Alamat : Jl Dinamika 98</label><br>
+            <!-- <input type="text" class="form-control" id="alamat" name="alamat" value="Jl. Kenangan"><br> -->
+
+            <label>Keterangan : Kiriman dengan Go-Jek</label><br>
+            <!-- <input type="text" class="form-control" id="keterangan" name="keterangan" value="Konon ini katanya keterangan"><br> -->
+
+            <br>
+                <table class="table table-hover" id="myTable_modal">
+                <theader>
+                    <tr>
+                        <th>Kode</th>
+                        <th>Nama</th>
+                        <th>Satuan</th>
+                        <th>Harga</th>
+                        <th>Jumlah</th>
+                        <th>Total</th>
+                    </tr>
+                </theader>
+
+                <tbody>
+                    <tr>
+                        <th>A02</th>
+                        <th>Ram2</th>
+                        <th>Pcs</th>
+                        <th>1500</th>
+                        <th>3</th>
+                        <th>4500</th>
+                    </tr>
+
+                    <tr>
+                        <th>B01</th>
+                        <th>Cpu1</th>
+                        <th>Pcs</th>
+                        <th>2000</th>
+                        <th>5</th>
+                        <th>10000</th>
+                    </tr>
+                </tbody>
+                </table>
+                <br><br>
+                <label>Grand Item : </label> <label id="GI">8</label><br>
+                <label>Grand Total : </label> <label id="GT">14500</label>
+        </div>
+
+        <!-- Modal footer -->
+        <div class="modal-footer">
+            <button type="button" class="btn btn-danger" data-dismiss="modal">Close</button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+
+  <!-- Untuk DataTable -->
+  <script>
+    var table;
+    $(document).ready(function ()
+    {
+        table = $("#dataTable").DataTable
+            ({
+                "ordering": true,
+                "autoWidth": true,
+                "lengthChange": true,
+            }); 
+        });
+  </script>

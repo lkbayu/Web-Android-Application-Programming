@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+    <body>
+        <p>Table JS</p>
+        <form>
+            <label>Kode:</label>
+            <input type="text" id="kode">
+            <label>Nama:</label>
+            <input type="text" id="nama">
+            <label>Satuan:</label>
+            <input type="text" id="satuan">
+            <label>Harga:</label>
+            <input type="text" id="harga">
+            <br>
+            <button type="button" onclick="myFunction()">SAVE</button>
+        </form>
+        <table border="1" id="myTable">
+            <theader>
+                <tr>
+                    <th>Kode</th>
+                    <th>Nama</th>
+                    <th>Satuan</th>
+                    <th>Harga</th>
+                    <th>Satuan</th>
+                    <th>Action</th>
+                </tr>
+            </theader>
+            <tbody>
+
+            </tbody>
+        </table>
+        <br>
+        <label>Total</label><label id="total">0</label>
+        <script>
+            function myFunction() {
+                var table = document.getElementById("myTable");
+                var panjang = table.rows.length;
+                console.log(panjang);
+                var row = table.insertRow(panjang);
+                var cell = row.insertCell(0);
+                var cell = row.insertCell(1);
+                var cell = row.insertCell(2);
+                var cell = row.insertCell(3);
+                var cell = row.insertCell(4);
+                row.setAttribute("id","id"+panjang);
+                cell1.innerHTML = Document.getElementById("kode").value;
+                cell2.innerHTML = Document.getElementById("nama").value;
+                cell3.innerHTML = Document.getElementById("satuan").value;
+                cell4.innerHTML = Document.getElementById("harga").value;
+                cell5.innerHTML = "<button onclick=\"deleteRow('id"+panjang+"')\">x</button>";
+                total();
+            }
+            function deleteRow(rowid)
+            {
+                console.log("test");
+                console.log(rowid);
+                var row = document.getElementById(rowid);
+                row.remove();
+                total();
+            }
+            function total()
+            {
+                var table = document.getElementById("myTable");
+                var panjang = table.rows.length;
+                var total=0;
+                for (let i=1;i<panjang;i++)
+                {
+                    var x = table.rows[i].cells;
+                    total=total+Number(x[3].innerHTML);
+                }
+                console.log(total);
+                document.getElementById("total").innerHTML=total
+            }
+        </script>
+    </body>
+</html>

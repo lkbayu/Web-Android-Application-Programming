@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+
+    <div class="bg-secondary row p-4">
+        <div class="col-10">
+            <h1 class="fw-bold text-white">Barang</h1>
+        </div>
+        <div class="col-2 text-end">
+            <button type="button" class="h-100 w-100 btn btn-warning"  id="btnTambahBarang"  data-bs-toggle="modal" data-bs-target="#exampleModal
+            ">Tambah</button>
+        </div>
+    </div>
+
+    <div class="row d-flex justify-content-between">
+        <div class="col-6 mt-2">
+            <div class="btn-group">
+                <button type="button" class="btn " disabled>10</button>
+                <button type="button" class="btn  dropdown-toggle dropdown-toggle-split" data-bs-toggle="dropdown"
+                    aria-expanded="false">
+                    <span class="visually-hidden">Dropdown</span>
+                </button>
+                <ul class="dropdown-menu">
+                    <li><a class="dropdown-item" href="#">20</a></li>
+                    <li><a class="dropdown-item" href="#">30</a></li>
+                    <li><a class="dropdown-item" href="#">40</a></li>
+                    <li>
+                        <hr class="dropdown-divider">
+                    </li>
+                </ul>
+            </div>
+
+        </div>
+        <div class="col-6">
+        <div class="input-group mt-2">
+            <input type="text" class="form-control" placeholder="Search" aria-label="Username"
+                aria-describedby="basic-addon1">
+        </div>
+        </div>
+
+    </div>
+
+
+    <!-- Table -->
+    <div id="tabelBarang" class="mt-4">
+        <table id="myTable" class="table table-success table-striped-columns w-100">
+            <tr>
+                <th>Kode</th>
+                <th>Nama</th>
+                <th>Satuan</th>
+                <th>Harga</th>
+                <th>Action</th>
+            </tr>
+            <tbody id="tbody">
+                <tr>
+                    <td>A01</td>
+                    <td>Ram1</td>
+                    <td>pcs</td>
+                    <td>1000</td>
+                    <td align="left"><button class="btnUpdate btn btn-success me-2" data-bs-toggle="modal"
+                            data-bs-target="#updateModal"> U </button>
+                </tr>
+                <tr>
+                    <td>A02</td>
+                
+                    <td>RAM2</td>
+                    <td>pcs</td>
+                    <td>1500</td>
+                    <td align="left"><button class="btnUpdate btn btn-success me-2" data-bs-toggle="modal"
+                            data-bs-target="#updateModal"> U </button>
+                    </td>
+                </tr>
+                <tr>
+                    <td>B01</td>
+                    
+                    <td>CPU1</td>
+                    <td>pcs</td>
+                    <td>2000</td>
+                    <td align="left"><button class="btnUpdate btn btn-success me-2" data-bs-toggle="modal"
+                            data-bs-target="#updateModal"> U </button>
+                    </td>
+                </tr>
+                <tr>
+                    <td>B02</td>
+                    <td>CPU2</td>
+                    <td>pcs</td>
+                    <td>3000</td>
+                    <td align="left"><button class="btnUpdate btn btn-success me-2" data-bs-toggle="modal"
+                            data-bs-target="#updateModal"> U </button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- Button trigger modal -->
+
+
+        <!-- Modal -->
+        <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h1 class="modal-title fs-5" id="exampleModalLabel"><span id="modalTitle">Tambah Barang</span>
+                        </h1>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body w-100">
+                        <div class="input-group">
+                            <div class=" mb-3 row">
+                                <div class="col-12">
+                                    <label for="kodeb">Kode Barang</label>
+                                    <input type="text" class="form-control" id="kodeb" placeholder="Kode..."
+                                        aria-label="kode" aria-describedby="basic-addon1">
+                                </div>
+                                <div class="col-12">
+                                    <label for="nama">Nama Barang</label>
+                                    <input type="text" class="form-control" id="nama" placeholder="Nama..."
+                                        aria-label="nama" aria-describedby="basic-addon1">
+                                </div>
+                                <div class="col-12">
+                                    <label for="satuan">Satuan Barang</label>
+                                    <input type="text" class="form-control" id="satuan" placeholder="Satuan..."
+                                        aria-label="satuan" aria-describedby="basic-addon1">
+                                </div>
+                                <div class="col-12">
+                                    <label for="harga">Harga Barang</label>
+                                    <input type="text" class="form-control" id="harga" placeholder="Harga..."
+                                        aria-label="harga" aria-describedby="basic-addon1">
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" id="save" class="btn btn-success">Save</button>
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+<!-- Modal -->
+<div class="modal fade" id="updateModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h1 class="modal-title fs-5" id="exampleModalLabel"><span id="modalTitle">Ubah Barang</span>
+                </h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body w-100">
+                <div class="input-group">
+                    <div class=" mb-3 row">
+                        <div class="col-12">
+                            <label for="kodeb">Kode Barang</label>
+                            <input type="text" class="form-control" disabled readonly id="kodeb" placeholder="Kode..." aria-label="kode"
+                                aria-describedby="basic-addon1">
+                        </div>
+                        <div class="col-12">
+                            <label for="nama">Nama Barang</label>
+                            <input type="text" class="form-control" id="nama" placeholder="Nama..." aria-label="nama"
+                                aria-describedby="basic-addon1">
+                        </div>
+                        <div class="col-12">
+                            <label for="satuan">Satuan Barang</label>
+                            <input type="text" class="form-control" id="satuan" placeholder="Satuan..."
+                                aria-label="satuan" aria-describedby="basic-addon1">
+                        </div>
+                        <div class="col-12">
+                            <label for="harga">Harga Barang</label>
+                            <input type="text" class="form-control" id="harga" placeholder="Harga..." aria-label="harga"
+                                aria-describedby="basic-addon1">
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-success" data-bs-dismiss="modal">Update</button>
+                <button type="button" id="save" class="btn btn-success" data-bs-dismiss="modal">Delete</button>
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+        <!-- Modal -->
+        <div class="modal fade" id="deleteModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h1 class="modal-title fs-5" id="exampleModalLabel"><span id="modalTitle">Tambah Barang</span>
+                        </h1>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body w-100">
+                        Delete row?
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                        <button type="button" id="deleteBtn" class="btn btn-danger"
+                            data-bs-dismiss="modal">Delete</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        $(document).ready(function () {
+            console.log("anda telah berhasil masuk ke Barang");
+            var save = document.getElementById('save');
+            $('#btnTambahBarang').click(function () {
+                console.log("Anda KLIK SAYA");
+                $('#modalTitle').text('Tambah Barang');
+                save.disabled = false;
+            })
+
+            var updateBtn = document.querySelectorAll(".btnUpdate");
+            var modalTitle = document.getElementById("modalTitle");
+            var indexSekarang = 0;
+            var x = document.querySelectorAll('.remove');
+            var row = document.querySelectorAll('tr');
+
+            updateBtn.forEach(function (e, i) {
+                e.addEventListener("click", function () {
+                    console.log(e);
+                    console.log(i);
+                    // console.log(e);
+                    indexSekarang = i;
+                    console.log("index Sekarang Value = " + indexSekarang);
+                    modalTitle.innerHTML = "Update barang";
+                    save.disabled = true;
+                });
+            });
+
+            $("#save").click(function () {
+                total = 0;
+                var panjang = $('tbody tr').length;
+                var kode = $('#kodeb').val();
+                var gol = $('#gol').val();
+                var nama = $('#nama').val();
+                var satuan = $('#satuan').val();
+                var harga = $('#harga').val();
+                $('#tbody').append("<tr> <td> " + kode + " </td><td> " + nama +
+                    " </td> <td> " +
+                    satuan + " </td> <td> " + harga +
+                    "</td><td><button data-bs-toggle='modal'  data-bs-target='#exampleModal' class='btnUpdate btn btn-warning me-2'>U</button><button class='btn btn-warning remove' data-bs-target='#deleteModal' data-bs-toggle='modal' id='id" +
+                    panjang +
+                    "'>X</button></td ></tr>")
+                console.log(panjang);
+                $('#tbody tr').each(function () {
+                    var currentRow = $(this);
+                    total = total + Number(currentRow.find("td:eq(5)").text());
+                });
+                $("#total").text(total);
+                $.fn.clearform();
+
+                // console.log(x);
+                checkRow();
+            });
+            //menghilangkan value//
+            $.fn.clearform = function () {
+                $('#kodeb').val("");
+                $('#nama').val("")
+                $('#gol').val("")
+                $('#satuan').val("");
+                $('#harga').val("");
+                $('#jumlah').val("");
+                console.log("Cleared");
+            };
+            //logika tombol untuk hapus baris//
+
+
+            var row = document.querySelectorAll('tr');
+
+            checkRow();
+
+            function checkRow() {
+                x = document.querySelectorAll('.remove');
+                x.forEach(function (e, i) {
+                    // console.log(index);
+                    console.log(i);
+                    e.addEventListener("click", function () {
+                        // console.log(v);
+                        indexSekarang = i + 1;
+                        console.log(i);
+                        console.log(indexSekarang);
+
+                    });
+                });
+                row = document.querySelectorAll('tr');
+                console.log(row);
+            }
+
+
+            // var deleteBtn = document.getElementById('#deleteBtn');
+
+
+
+            $('#deleteBtn').click(function () {
+                row[indexSekarang].remove();
+                checkRow();
+            });
+
+
+            // $("tbody").on('click', '.remove', function (i) {
+            //     if (confirm('Deletes row?')) {
+            //         var id = $(this).attr('id');
+            //         console.log(id);
+            //         $(this).closest('tr').remove();
+            //         // $('#tbody tr').each(function () {
+            //         // var currentRow = $(this);
+            //         // });
+            //     } else {}
+            // });
+
+
+
+
+        });
+    </script>
+</body>
+
+</html>

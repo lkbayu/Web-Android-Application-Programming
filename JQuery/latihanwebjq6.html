@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lat JQ 6</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.3/jquery.min.js"></script>
+    <script>
+        $(document).ready(function() {
+            $.fn.myFunction1 = function() {
+                alert('Menampilkan Fungsi');
+            }
+            $.fn.myFunction2 = function() {
+                alert('Menampilkan Fungsi '+x);
+            }
+            $.fn.myFunction3 = function() {
+                alert('Menampilkan Fungsi '+x +' '+y);
+            }
+            $(".call-btn1").click(function(){
+                $.fn.myFunction1();
+            });
+            $(".call-btn2").click(function(){
+                $.fn.myFunction2("Oke");
+            });
+            $(".call-btn3").click(function(){
+                $.fn.myFunction3(2,5);
+            });
+        });
+    </script>
+</head>
+<body>
+    <button type="button" class="call-btn1">Click Me</button>
+    <button type="button" class="call-btn2">Click Me</button>
+    <button type="button" class="call-btn3">Click Me</button>
+</body>
+</html>

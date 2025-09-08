@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+    <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+    <body>
+        <div id="myPlot" style="width:100%;max-width:700px"></div>
+        <script>
+            var xArray = ["Penjualan", "Pembelian", "Pengeluaran"];
+            var yArray = [55,49,44]; 
+
+            // define data
+            var data = [{
+                x:xArray,
+                y:yArray,
+                type:"bar",
+                orientation: "h",
+                marker: {color:"rgba(255,0,0,0.6)"}
+            }];
+
+            // define layout
+            var layout = {
+                title: "TOKO"
+            };
+
+            //display using Plotly
+            Plotly.newPlot("myPlot", data, layout);
+        </script>
+    </body>
+</html>

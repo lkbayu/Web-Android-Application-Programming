@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+    <body>
+        <h2>Pilih Element</h2>
+        <form>
+            <label for="provinsi">Provinsi</label>
+            <select id="provinsi" name="provinsi" onchange="ubah()">
+                <option value="Jabar">Jawa Barat</option>
+                <option value="Jateng">Jawa Tengah</option>
+                <option value="Jatim">Jawa Timur</option>
+            </select>
+            <select id="kota" name="kota">
+                <option value="1">A</option>
+                <option value="2">AA</option>
+            </select>
+        </form>
+        <script>
+            function ubah() 
+            {
+                if(document.getElementById("provinsi").value=="jabar")
+                {
+                    document.getElementById('kota').innerHTML='<option value =\"1\">A</option> value=\"2\">AA</option>';
+                }
+                else if (document.getElementById("provinsi".value=="jateng")
+                {
+                    document.getElementById('kota').innerHTML='<option value =\"1\">B</option> value=\"2\">BB</option>';
+                }
+                else if (document.getElementById("provinsi").value=="jatim")
+                {
+                    document.getElementById('kota').innerHTML='\"1\">C</option> value=\"2\">CC</option>';
+                }
+            }
+        </script>
+    </body>
+</html>

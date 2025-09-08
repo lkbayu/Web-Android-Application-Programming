@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.3/jquery.min.js"></script>
+    <style>
+       table{
+            border-collapse: collapse;
+            width:100%;  
+        }
+        th, td {
+            padding: 8px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        tr:hover {background-color: rgb(28, 126, 165);}
+        th {
+            background-color: #8f87de;
+            color: white;
+        }
+        .header {
+            font-family: Verdana, Geneva, Tahoma, sans-serif;
+                background-color: #0eaf87;
+                padding: 20px;
+                text-align: center;
+                color: wheat;
+            }
+            .topnav {
+                overflow: hidden;
+                background-color: #0c57e3;
+            }
+            .topnav a {
+                float: left;
+                display: block;
+                color: #f2f2f2;
+                text-align: center;
+                padding: 14px 16px;
+                text-decoration: none;
+            }
+            .topnav a:hover {
+                background-color: #e90d0d;
+                color: rgb(233, 231, 236);
+            }
+        .footer {
+                background-color: #0eaf87;
+                padding: 10px;
+                text-align: center;
+                color: whitesmoke;
+            }
+            .btnBack{
+                padding: 5px 8px;
+                background-color: #80ff0088;
+                border: none;
+            }
+            .btnBack:hover{
+                background-color: rgba(128, 255, 0, 0.863);
+            }
+
+            .btnTambah{
+                padding: 5px 8px;
+                background-color: #14a17788;
+                border: none;
+            }
+            .btnTambah:hover{
+                background-color: #14a177ec;
+            }
+            .btnUpdate{
+                padding: 5px 8px;
+                background-color: goldenrod;
+                border: none;
+            }
+            .btnUpdate:hover{
+                background-color: gold;
+            }
+            .btnBatal{
+                padding: 5px 8px;
+                background-color: red;
+                border: none;
+            }
+            .btnBatal:hover{
+                background-color: #e64141;
+            }
+    </style>
+</head>
+
+<body>
+    <div class="header">
+        <h1>Bayu CAVS Store</h1>
+    </div>
+    <div class="topnav">
+        <a href="masterBarang.html">Barang</a>
+        <a href="masterSupplier.html">Supplier</a>
+        <a href="masterKaryawan.html">Karyawan</a>
+        <a href="masterPenjualan.html">Penjualan</a>
+        <a href="masterPembelian.html">Pembelian</a>
+    </div>
+   
+    <table border="1" bordercolor="red" width="100%" height="100" id="transaksi">
+        <a href="tgs2.html"><button class="btnBack">Back</button></a>
+
+ 
+    <!--cara buat button-->
+    <button type="button" class="rekap">rekap</button>
+    <button type="button" class="detail">detail</button>
+    <button type="button" class="insert">+</button>
+    <div id="kotak"></div>
+
+    <script>
+        //. untuk class # untuk id//
+
+        var allKode = document.querySelectorAll(".kode");
+        var kode = [];
+        allKode.forEach(function () {
+            kode.push(allKode.innerHTML());
+        });
+
+        $(document).ready(function () {
+            $(".kode").each(function () {
+                $(".kode").innerHTML
+            })
+
+            $("#kotak").load("Rekap.html");
+            $(".rekap").click(function () {
+                console.log("hello");
+                $("#kotak").load("Rekap.html");
+            });
+            $(".detail").click(function () {
+                $("#kotak").load("detailPembelian.html");
+            })
+            $(".insert").click(function () {
+                $("#kotak").load("insertPembelian.html");
+            });
+        });
+    </script>
+</body>
+
+</html>

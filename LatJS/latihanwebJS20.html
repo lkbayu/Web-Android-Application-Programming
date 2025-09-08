@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+    <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+    <body>
+
+        <div id="myPlot1" style="width:100%;max-width:700px"></div>
+        <div id="myPlot2" style="width:100%;max-width:700px"></div>
+
+        <script>
+            var xArray = ["Penjualan", "Pembelian", "Pengeluaran"];
+            var yArray = [55,49,44]; 
+
+            var layout = {title:"TOKO"};
+
+            var data = [{labels:xArray, values:yArray, type:"pie"}];
+
+            Plotly.newPlot("myPlot1", data, layout);
+
+            var data = [{labels:xArray, values:yArray, hole: 4, type:"pie"}];
+
+            Plotly.newPlot("myPlot2", data, layout);
+
+        </script>
+    </body>
+</html>
